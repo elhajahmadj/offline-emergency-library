@@ -114,8 +114,9 @@ check() { # url
   # -r 0-0: ask for one byte, so a PDF or Java build is not downloaded in full (206 counts as OK).
   code=$(curl -s -L -r 0-0 -o /dev/null -w '%{http_code}' --max-time 45 "${retry[@]}" "${auth[@]}" -A "oel-ci" "$1")
   # A 4xx means the path moved or is gone: fail. A 5xx, 429 or no answer (000) is the host being
-  # down or busy, which the installers already skip softly (#298): warn, so an outage that lasts
-  # weeks (Gutenberg, Nov 2026) does not turn every PR red. Same rule as check-doc-sources.sh.
+  # down or busy, which no PR can fix: warn, so an outage that lasts weeks (Gutenberg, Nov 2026)
+  # does not turn every PR red. Optional downloads skip such a host (fetch ... soft, #298), but a
+  # required one (e.g. MedlinePlus XML) still stops a fresh install. Same rule as check-doc-sources.sh.
   case "$code" in
     [23]??) echo "  OK  ($code)  $1" ;;
     5??|429|000) echo "  WARN ($code) $1"; echo "::warning title=Upstream source unreachable::HTTP $code $1"; warn=1 ;;
