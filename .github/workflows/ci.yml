@@ -88,7 +88,8 @@ jobs:
 
   docs-mirror:
     name: Docs mirror (Python ${{ matrix.python }})
-    runs-on: ubuntu-latest
+    # Python 3.9 binaries are available for this runner, unlike ubuntu-latest.
+    runs-on: ubuntu-22.04
     strategy:
       matrix:
         python: ['3.9', '3.x']
