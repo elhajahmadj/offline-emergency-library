@@ -103,9 +103,10 @@ rough guide:
 | **Rough into English, mostly wrong from English** | Swahili |
 | **Do not rely on it** - mostly wrong | Somali, Amharic |
 
-For Swahili, Llama 3.2 3B did better in testing. No launcher runs it now (`CHAT-3B-light` runs
-Qwen3 4B since #299), so start it by hand with the command in HOW-TO-RUN-OFFLINE-AI section 4,
+For Swahili, Llama 3.2 3B did better in testing. On a drive made or re-run since #299, no launcher
+runs it (`CHAT-3B-light` runs Qwen3 4B), so start it by hand with the command in HOW-TO-RUN-OFFLINE-AI section 4,
 with `Llama-3.2-3B-Instruct-Q4_K_M.gguf` as the model, and ask it to translate one sentence at a time.
+On an older drive, `CHAT-3B-light` still runs Llama 3.2 3B.
 
 Other widely spoken languages (for example Portuguese, German, Italian, Russian, Japanese,
 Korean, Indonesian) were not tested. Translate back to check. Less widely spoken languages

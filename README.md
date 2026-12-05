@@ -18,7 +18,7 @@ works with **no internet**.
 ## Start here
 
 You need a computer with internet and a drive with **128 GB or more free** (an external SSD
-is best). The download is about 85 GB and can take several hours.
+is best). The download is about 87 GB and can take several hours.
 
 **Windows**
 1. [Download this project as a ZIP](https://github.com/elhajahmadj/offline-emergency-library/archive/refs/heads/main.zip),
@@ -139,7 +139,7 @@ Kiwix archives and guides, and public-domain US-government manuals. **No piracy.
 
 ## 📦 Storage requirements — what kind of drive do I need?
 
-The full library is **~85 GB**. Always leave headroom (for the AI's temp files, GPT4All
+The full library is **~87 GB**. Always leave headroom (for the AI's temp files, GPT4All
 install, and future updates), so plan for more than 100 GB.
 
 Before the first download, the installer prints a size estimate for the options you chose
@@ -178,7 +178,7 @@ and lower-power ways to read the library.
   downloads (big win on the large files). Falls back to `curl` if it's absent or you pass
   `-NoAria`/`--no-aria`.
 
-Downloading ~85 GB can take several hours.
+Downloading ~87 GB can take several hours.
 
 **To use it afterward (offline):**
 
