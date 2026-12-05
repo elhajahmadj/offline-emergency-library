@@ -61,7 +61,8 @@ def main():
         for f in DST.glob('*.html'):
             f.unlink()
         for n, t in out.items():
-            (DST / n).write_text(t, encoding='utf-8', newline='\n')
+            with (DST / n).open('w', encoding='utf-8', newline='\n') as f:
+                f.write(t)
         print(f'Wrote {len(out)} guides to web/docs/.')
         return
     for src in ('<a href="#x" target="_blank">a</a>', '<a target="_top" href="I-NEED-TO.html">a</a>'):
