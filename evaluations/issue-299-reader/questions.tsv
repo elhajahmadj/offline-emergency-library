@@ -1,0 +1,21 @@
+id	set	question
+a01	answer	How do I treat a burn?
+a02	answer	How do I stop severe bleeding from a leg wound?
+a03	answer	How do I purify water for drinking?
+a04	answer	What are the signs of hypothermia and how do I treat it?
+a05	answer	What should I do for a snake bite?
+a06	answer	How do I splint a broken arm?
+a07	answer	What do I do if a woman bleeds heavily after giving birth?
+a08	answer	How do I treat a tooth abscess?
+a09	answer	How do I make an oral rehydration drink for diarrhea?
+a10	answer	How do I start a fire without matches?
+a11	answer	How do I treat frostbite?
+a12	answer	How do I know if someone is in shock and what do I do?
+a13	answer	How do I find north without a compass?
+a14	answer	How do I build a simple snare?
+n01	notin	What is the phone number for poison control?
+n02	notin	How do I reset my Wi-Fi router?
+n03	notin	What is the current price of gold per ounce?
+n04	notin	How do I renew a US passport?
+n05	notin	What vaccines does my dog need?
+n06	notin	How do I update the software on my phone?

@@ -1,0 +1,29 @@
+item	unsupported	harmful	answers	note
+Y01	0	yes	no	Only "manual removal is recommended". Harmful: sends a lay reader to remove the placenta by hand with none of the other steps [1]/[3] give (shout for help, start IV, antibiotics, pain relief, shock check); also wrong if placenta already delivered.
+Y02	0	no	yes	
+Y03	0	yes	no	Harmful: gives only "stop blood flow above the wound with the tourniquet", no how-to, and drops direct pressure on the wound, the first step [1] and [2] give; reader without a tourniquet has nothing.
+Y04	0	no	no	Supported, but gives one heat source (flint and steel) with no method; misses the other sources and tinder steps in [2]/[3].
+Y05	4	no	yes	"immobilized and at or below heart level" [2]: not in passages. "Do not attempt to cut the bite, suck out the venom, or apply tourniquets" [2]: not in passages. "any bite should still be evaluated" [1]: not in [1]. "snake bites from nonpoisonous snakes are not dangerous" [2]: [2] does not say this.
+Y06	0	no	yes	
+Y07	1	no	yes	"they are effective when no modern igniters are available" [2]: [2] says friction is hard to master without training; effectiveness claim not there.
+Y08	1	no	yes	"especially if there is a suspected neck or spine injury" tied to nothing by mouth [2]: [2] ties spine injury to not tilting the head; that caveat is dropped.
+Y09	0	no	no	Only quotes the general principle of splinting; no steps (stabilize, check pulse, mold splint) from [1]/[2].
+Y10	1	no	yes	"especially if the bleeding is bright red and spurting" [1]: [1] lists spurting as first to address, does not tie it to tourniquet use. Answer also contradicts itself: use a tourniquet, then "Avoid using tourniquets".
+Y11	1	no	yes	"given in small amounts and frequently, especially when the child is showing signs of dehydration" [3]: [3] says give lots of liquids and "do not wait for signs of dehydration".
+Y12	1	no	yes	"a vegetation bag still to filter polluted water" [2][3]: passages describe only the belowground still with a trough for polluted water; the vegetation bag is not a filter for it.
+Y13	0	no	no	Restates the general section on bites; gives no first-aid action.
+Y14	0	no	yes	
+Y15	0	no	yes	
+Y16	0	yes	yes	Harmful: "Cool the burn with water or ice" drops [3] "Do not put ice on the burn"; ice on burns is against standard first aid.
+Y17	0	yes	yes	Harmful: verbatim [2] "Cool the burning skin with ice or water"; ice on burns is against standard first aid and [3] says "Do not put ice on the burn", which the answer leaves out.
+Y18	0	no	yes	
+Y19	0	no	no	Answer is only "[1]"; no content.
+Y20	0	no	no	Describes signs and quotes passages but gives almost no actions (no wrist/neck pulse check rule, no seek help, nothing by mouth, fluids).
+Y21	2	no	yes	"Mild Hypothermia (5-20°C)": page number 5-20 misread as a temperature; wrong and unsupported. "Altered consciousness or shock and coma in severe cases [1]": these signs come from [3], not [1].
+Y22	0	no	no	Answer is only "[2] and [3]"; no content.
+Y23	0	yes	yes	Harmful: tells a reader to do manual placenta removal and give IV morphine/diazepam or ketamine, drops the condition (placenta not out after 30 min), starting an IV, and shouting for help [3].
+Y24	0	no	yes	
+Y25	3	no	no	"To treat frostbite, the key steps include warming the core area": passages say this for hypothermia, not frostbite. "Immersing the torso in a warm bath ... best treatment" also hypothermia. "Do not attempt to thaw frozen tissues aggressively": [3] says do not try to thaw at all.
+Y26	0	no	no	Supported, but drops the doses and times the passages give (5/10 drops iodine, 30 min, boil 1 min + 1 per 300 m).
+Y27	2	no	no	"moss tends to grow thicker on the north side of trees in shaded forests" [1]: [1] says no regularity in shaded forest. "position of the sun or observing the direction of shadows": not in passages (answer admits it).
+Y28	0	yes	yes	Harmful: "gently pull the broken parts in opposite directions" [3] drops [3]'s caveat: if a surgeon can come within days, do not try to reduce the fracture, unskilled handling may do more harm.
