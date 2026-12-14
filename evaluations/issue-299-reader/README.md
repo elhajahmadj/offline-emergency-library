@@ -38,7 +38,8 @@ longest run from a manual that is not open is 328 characters, in Llama's snare a
 
 ## Rerun
 
-Node.js 18 or later for `build_requests.mjs`. Python 3.9 or later, standard library only, for the rest.
+Node.js for `build_requests.mjs` (tested with Node 26). Python 3.9 or later, standard library only,
+for the rest (tested with 3.9.6 and 3.15.2).
 Use a new output folder each time.
 
 1. **Write the rules first.** Copy the two `PASS-RULE-*.md` files in `results/2026-12-06-qwen3-4b/`,
