@@ -3,8 +3,8 @@
 #
 # Runs the real engine, launcher, CHECK-DRIVE and checksum sections of Get-OfflineLibrary.ps1
 # into a temp folder, downloading only the Windows x64 engine. The installer still picks the
-# llama.cpp build the real way (a build that has the files for all 8 platforms), so a missing
-# file for any OS fails the run. Then it moves the folder to a new path and, from there: scans
+# llama.cpp build the real way (a recent build that has the files for all 8 platforms, or else
+# its fallback build). Then it moves the folder to a new path and, from there: scans
 # every file for the old path, runs each .bat launcher with --version, and runs CHECK-DRIVE.
 # Run it with Windows PowerShell 5.1 (what most Windows users have, and what CI uses).
 # CHECK-DRIVE.bat started from PowerShell 7 (it clears the PSModulePath PowerShell 7 passes
@@ -74,7 +74,7 @@ try {
   . ([scriptblock]::Create($engine))
   Assert-NoFallback 'engine section'
   $e = Join-Path $Root 'AI-Offline\engine'
-  if(-not (Test-Path (Join-Path $e 'BUILD.txt'))){ Fail 'no llama.cpp build was picked: none of the recent releases has the files for all 8 platforms (see the engine: line above)' }
+  if(-not (Test-Path (Join-Path $e 'BUILD.txt'))){ Fail 'no llama.cpp build was picked: the list of llama.cpp builds could not be read (see the engine: line above)' }
   $tag = (Get-Content (Join-Path $e 'BUILD.txt') -TotalCount 1).Trim()
   if(-not (Get-ChildItem -LiteralPath (Join-Path $e $WantDir) -Recurse -File -Filter 'llama-cli.exe' -ErrorAction SilentlyContinue)){ Fail "build $tag has no llama-cli.exe in engine\$WantDir" }
   $archive = Join-Path $e "$tag-$Asset"
