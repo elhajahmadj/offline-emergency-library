@@ -86,6 +86,21 @@ jobs:
             Write-Host "PSScriptAnalyzer: no errors"
           } catch { Write-Host "PSScriptAnalyzer skipped: $($_.Exception.Message)" }
 
+  docs-mirror:
+    name: Docs mirror (Python ${{ matrix.python }})
+    # Python 3.9 binaries are available for this runner, unlike ubuntu-latest.
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        python: ['3.9', '3.x']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Rebuild and verify the docs mirror offline
+        run: python .github/scripts/check-web-docs.py
+
   smoke:
     # Engine picking and portability on each OS (#69): the installer's own engine, launcher and
     # CHECK-DRIVE code, with only this OS's llama.cpp engine downloaded (no models, ZIMs or maps).
@@ -104,6 +119,15 @@ jobs:
       OEL_REQUIRE_ARIA: '1'
     steps:
       - uses: actions/checkout@v4
+      # Git for Windows 2.56.1.windows.2 no longer ships unzip.exe, so newer Windows images have no
+      # unzip in Git Bash (actions/runner-images issue 15504). The Git Bash checks below need it.
+      - name: unzip on PATH for Git Bash (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          if ! command -v unzip >/dev/null 2>&1; then choco install unzip -y --no-progress; fi
+          command -v unzip
+          unzip -v | sed -n 1p
       - name: Engine, launchers, move, run from the new path
         if: runner.os != 'Windows'
         run: bash .github/scripts/check-smoke.sh

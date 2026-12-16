@@ -154,12 +154,14 @@ gh_has_asset() { # repo  releases-path  regex  label
     echo "  FAIL $4 (no asset matching /$3/)"; fail=1
   fi
 }
-# The installer needs ONE recent llama.cpp release that has every archive in its LLAMA_ASSETS
-# (it skips the engine otherwise), so check that same rule, not each file on its own.
+# The installer needs ONE llama.cpp release that has every archive in its LLAMA_ASSETS: a recent
+# one, or else the build named in LLAMA_LAST_FULL. Check that same rule, not each file on its own.
 llama_has_build() {
-  local assets rels urls t x ok
+  local assets last rels urls t x ok
   assets="$(sed -nE 's/^LLAMA_ASSETS="([^"]+)"/\1/p' "$(dirname "$0")/../../get-offline-library.sh")"
   [ -n "$assets" ] || { echo "  FAIL llama.cpp: LLAMA_ASSETS not found in get-offline-library.sh"; fail=1; return; }
+  last="$(sed -nE 's/^LLAMA_LAST_FULL="([^"]+)"/\1/p' "$(dirname "$0")/../../get-offline-library.sh")"
+  [ -n "$last" ] || { echo "  FAIL llama.cpp: LLAMA_LAST_FULL not found in get-offline-library.sh"; fail=1; return; }
   gh_get "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=20" "llama.cpp" || return 0
   case "$gh_code" in 2??) ;; *) echo "  FAIL ($gh_code) llama.cpp: ggml-org/llama.cpp/releases"; fail=1; return ;; esac
   rels=$gh_body
@@ -169,7 +171,13 @@ llama_has_build() {
     for x in $assets; do printf '%s\n' "$urls" | grep -q "/download/$t/llama-$t-bin-${x%%:*}\$" || { ok=0; break; }; done
     [ "$ok" = 1 ] && { echo "  OK   llama.cpp $t has every platform build the installer needs"; return; }
   done
-  echo "  FAIL llama.cpp: no recent release has every platform build in LLAMA_ASSETS ($assets)"; fail=1
+  gh_get "https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/$last" "llama.cpp $last" || return 0
+  case "$gh_code" in 2??) ;; *) echo "  FAIL ($gh_code) llama.cpp: no recent release has every platform build, and $last is gone"; fail=1; return ;; esac
+  for x in $assets; do
+    printf '%s' "$gh_body" | grep -oE '"browser_download_url": *"[^"]+"' | grep -F "/download/$last/llama-$last-bin-${x%%:*}\"" >/dev/null \
+      || { echo "  FAIL llama.cpp: no recent release has every platform build, and $last has no ${x%%:*}"; fail=1; return; }
+  done
+  echo "  OK   llama.cpp $last has every platform build the installer needs (no recent release does)"
 }
 llama_has_build
 gh_has_asset "nomic-ai/gpt4all"     "releases/latest"      "installer-win64-v.*\\.exe"    "GPT4All Windows installer"

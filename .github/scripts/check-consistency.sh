@@ -3,7 +3,8 @@
 #   1. every manual download (archive.org id or direct URL + file name) is the same in both
 #      installers, and .github/scripts/check-links.sh watches it (#194);
 #   2. every guide in docs/ has both .md and .html;
-#   3. both installers place the same guides, and each one exists in docs/.
+#   3. both installers place the same guides, and each one exists in docs/;
+#   4. both installers fall back to the same llama.cpp build.
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 1
 fail=0
@@ -46,6 +47,12 @@ ps_docs="$(tr -d '\r' < Get-OfflineLibrary.ps1 | sed -nE "s/^ *PlaceDoc +'([^']+
 [ "$sh_docs" = "$ps_docs" ] || bad "installers place different guides:"$'\n'"$(diff <(printf '%s\n' "$sh_docs") <(printf '%s\n' "$ps_docs"))"
 for d in $sh_docs; do [ -f "docs/$d.md" ] || bad "installers place docs/$d.md, which does not exist"; done
 [ "$fail" = 1 ] || echo "  OK   guides are paired and placed by both installers"
+
+echo "== llama.cpp fallback build =="
+sh_last="$(sed -nE 's/^LLAMA_LAST_FULL="([^"]+)"$/\1/p' get-offline-library.sh)"
+ps_last="$(tr -d '\r' < Get-OfflineLibrary.ps1 | sed -nE "s/^\\\$LlamaLastFull = '([^']+)'$/\1/p")"
+if [ -n "$sh_last" ] && [ "$sh_last" = "$ps_last" ]; then echo "  OK   both installers fall back to $sh_last"
+else bad "the fallback builds differ: LLAMA_LAST_FULL='$sh_last', \$LlamaLastFull='$ps_last'"; fi
 
 if [ "$fail" != 0 ]; then
   echo ""
