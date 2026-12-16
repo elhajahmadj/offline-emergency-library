@@ -2,6 +2,8 @@
 # Without 'unzip' the installer must keep the drive's Windows engine (x64, arm64, vulkan-x64),
 # not wipe its folders: runs the real engine section of get-offline-library.sh with local
 # fixtures and HAVE_UNZIP=0, offline. The macOS/Linux engines (tar.gz) must still update.
+# Also which build it picks: the fallback build when no listed one has all 8 files (llama.cpp
+# dropped macos-x64), and none when the list cannot be read.
 set -u
 cd "$(dirname "$0")/../.."
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
@@ -55,4 +57,24 @@ run "$R" B
 grep -qi 'windows' "$E/BUILD.txt" 2>/dev/null || bad "B: BUILD.txt does not say the Windows engine is missing"
 [ -f "$E/linux-x64/llama-cli" ] || bad "B: the tar.gz engines were not unpacked"
 [ "$fail" = 0 ] && echo "  OK   new drive: BUILD.txt notes the missing Windows engine"
+
+# C: the listed build has no macos-x64: the fallback build is used for every platform.
+LAST="$(sed -nE 's/^LLAMA_LAST_FULL="([^"]+)"$/\1/p' "$T/engine.sh")"
+[ -n "$LAST" ] || bad "C: LLAMA_LAST_FULL not found"
+for a in $ASSETS; do cp "$T/src/llama-$TAG-bin-$a" "$T/src/llama-$LAST-bin-$a"; done
+JSON="$(printf '%s' "$JSON" | sed "s/llama-$TAG-bin-macos-x64/llama-$TAG-bin-gone/")"
+R="$T/c"; E="$R/AI-Offline/engine"
+run "$R" C
+[ "$(head -n1 "$E/BUILD.txt" 2>/dev/null)" = "$LAST" ] || bad "C: BUILD.txt does not name the fallback build $LAST"
+[ -f "$E/macos-x64/llama-cli" ] && [ -f "$E/linux-x64/llama-cli" ] || bad "C: the fallback build's engines were not unpacked"
+[ "$(grep -c "/download/$LAST/llama-$LAST-bin-" "$T/fetched")" = 5 ] && ! grep -q "$TAG" "$T/fetched" || bad "C: not every download is from $LAST: $(tr '\n' ' ' < "$T/fetched")"
+[ "$fail" = 0 ] && echo "  OK   no listed build has all 8 files: $LAST used for every platform"
+
+# D: the list cannot be read (no answer, or the API's rate-limit message): no build is picked.
+for JSON in '' '{"message":"API rate limit exceeded"}'; do
+  R="$T/d"; run "$R" D
+  [ ! -s "$T/fetched" ] && [ ! -e "$R/AI-Offline/engine/BUILD.txt" ] || bad "D: an engine was fetched without a build list"
+  grep -q 'could not read the list' "$T/out" || bad "D: the log does not say that the list could not be read"
+done
+[ "$fail" = 0 ] && echo "  OK   unreadable build list: nothing fetched, and the log says why"
 exit "$fail"

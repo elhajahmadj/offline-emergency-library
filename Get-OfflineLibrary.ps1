@@ -562,6 +562,9 @@ Log '=== [1/8] Offline AI engine (llama.cpp) for Windows, macOS and Linux ==='
 $LlamaAssets = [ordered]@{ 'win-cpu-x64.zip'='x64'; 'win-cpu-arm64.zip'='arm64'; 'win-vulkan-x64.zip'='vulkan-x64'
   'macos-arm64.tar.gz'='macos-arm64'; 'macos-x64.tar.gz'='macos-x64'
   'ubuntu-x64.tar.gz'='linux-x64'; 'ubuntu-arm64.tar.gz'='linux-arm64'; 'ubuntu-vulkan-x64.tar.gz'='linux-vulkan-x64' }
+# The last llama.cpp build with all 8 files. llama.cpp stopped publishing macos-x64 (Intel Macs)
+# after it (ggml-org/llama.cpp#34402), so it is used when no recent build has them all.
+$LlamaLastFull = 'b13171'
 # Windows' own tar.exe (bsdtar) by full path, for the .tar.gz files. From Git Bash, plain
 # 'tar.exe' finds Git's GNU tar, which reads 'C:\...' as a remote host and fails (#273).
 $WinTar = if($env:SystemRoot -and (Test-Path -LiteralPath (Join-Path $env:SystemRoot 'System32\tar.exe'))){ Join-Path $env:SystemRoot 'System32\tar.exe' } else { 'tar' }
@@ -618,7 +621,10 @@ try{
     $ok = $true; foreach($x in $LlamaAssets.Keys){ if($names -notcontains "llama-$($r.tag_name)-bin-$x"){ $ok = $false; break } }
     if($ok){ $lt = $r.tag_name; break }
   }
-  if(-not $lt){ Log 'engine: no recent llama.cpp build has all 8 platform files' }
+  if(-not $lt -and @($rels).Count -gt 0){
+    $lt = $LlamaLastFull; Log "engine: no recent llama.cpp build has all 8 platform files - using $lt, the last one that does"
+  }
+  if(-not $lt){ Log 'engine: could not read the list of llama.cpp builds from api.github.com' }
   else {
     Log "engine: llama.cpp $lt"
     $e = Join-Path $Root 'AI-Offline\engine'

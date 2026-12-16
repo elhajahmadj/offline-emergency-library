@@ -630,6 +630,9 @@ fetch_zim(){ # url out
 # computer runs the AI on any other. Folder names match the .bat/.sh launchers below.
 log "=== [1/8] Offline AI engine (llama.cpp) for Windows, macOS and Linux ==="
 LLAMA_ASSETS="win-cpu-x64.zip:x64 win-cpu-arm64.zip:arm64 win-vulkan-x64.zip:vulkan-x64 macos-arm64.tar.gz:macos-arm64 macos-x64.tar.gz:macos-x64 ubuntu-x64.tar.gz:linux-x64 ubuntu-arm64.tar.gz:linux-arm64 ubuntu-vulkan-x64.tar.gz:linux-vulkan-x64"
+# The last llama.cpp build with all 8 files. llama.cpp stopped publishing macos-x64 (Intel Macs)
+# after it (ggml-org/llama.cpp#34402), so it is used when no recent build has them all.
+LLAMA_LAST_FULL="b13171"
 # untar_real ARCHIVE DEST - exFAT has no symlinks (Linux cannot make them there; macOS
 # writes "XSym" stand-ins only macOS can read). Unpack on the computer's own disk first,
 # then copy with links followed (cp -RL) so the drive holds real files.
@@ -648,7 +651,10 @@ elif [ "$HAVE_TAR" = 1 ]; then
     ok=1; for x in $LLAMA_ASSETS; do printf '%s\n' "$urls" | grep -q "/download/$t/llama-$t-bin-${x%%:*}\$" || { ok=0; break; }; done
     [ "$ok" = 1 ] && { LT="$t"; break; }
   done
-  if [ -z "$LT" ]; then log "engine: no recent llama.cpp build has all 8 platform files"
+  if [ -z "$LT" ] && [ -n "$urls" ]; then
+    LT="$LLAMA_LAST_FULL"; log "engine: no recent llama.cpp build has all 8 platform files - using $LT, the last one that does"
+  fi
+  if [ -z "$LT" ]; then log "engine: could not read the list of llama.cpp builds from api.github.com"
   else
     log "engine: llama.cpp $LT"
     WINSKIP=""   # Windows engines left out (no unzip); kept above E= because check-smoke.sh finds the loop right after it

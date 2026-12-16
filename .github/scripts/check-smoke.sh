@@ -4,8 +4,8 @@
 #
 # Runs the real engine, launcher, CHECK-DRIVE and checksum sections of
 # get-offline-library.sh into a temp folder, downloading only the engine for THIS computer.
-# The installer still picks the llama.cpp build the real way (a build that has the files for
-# all 8 platforms), so a missing file for any OS fails the run. Then it moves the folder to
+# The installer still picks the llama.cpp build the real way (a recent build that has the files
+# for all 8 platforms, or else its fallback build). Then it moves the folder to
 # a new path and, from there: scans every file for the old path, runs each launcher with
 # --version, and runs CHECK-DRIVE.
 # The engine comes through the installer's own downloader (fetch: aria2 when present, else curl
@@ -76,7 +76,7 @@ mkdir -p "$ROOT/AI-Offline/engine"
 echo "== build the drive at $ROOT (engine for $WANT_DIR only)"
 run_engine engine1
 E="$ROOT/AI-Offline/engine"
-[ -s "$E/BUILD.txt" ] || die "no llama.cpp build was picked: none of the recent releases has the files for all 8 platforms (see the engine: line above)"
+[ -s "$E/BUILD.txt" ] || die "no llama.cpp build was picked: the list of llama.cpp builds could not be read (see the engine: line above)"
 TAG="$(head -n 1 "$E/BUILD.txt" | tr -d ' \r\n')"
 [ -n "$(find "$E/$WANT_DIR" -name llama-cli -type f 2>/dev/null | head -n1)" ] || die "build $TAG has no llama-cli in engine/$WANT_DIR"
 A="$E/$TAG-${ASSET%%:*}"

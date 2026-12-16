@@ -1,0 +1,5 @@
+- **Manuals guide: a burn caution.** *FM 21-76* and *FM 3-05.70* tell you to cool a burn
+  "with ice or water", and the Ask the manuals reader can repeat it. The manuals guide now
+  says not to put ice on a burn (*Where There Is No Doctor*) and to cool it with cool water
+  (the 2025 casualty care guide). The Ask the manuals page says it too. Part of #320.
+  _[@boostedchaos](https://github.com/boostedchaos) - PR #321._
