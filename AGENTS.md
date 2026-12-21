@@ -141,6 +141,9 @@ gives a size; the server's `500` mode checks that, and `500norange` (Range ignor
 With the size unknown, a finished copy is kept and a missing one downloads whole to `<file>.unknown.part`,
 never a resume onto an older edition; the server honors `Range` so the check would see such a resume (#289).
 `check-offroad-viewer.sh` extracts the multi-line `remote_size` up to its closing `}`.
+OsmAnd's map address (`https://download.osmand.net/download.php`) answers aria2 with a 429, so `fetch` /
+`Fetch` send it to curl from the start and delete a part-done aria2 map first;
+`.github/scripts/check-osmand-curl.sh` runs both installers' real function with stand-in downloaders (#326).
 `.github/scripts/check-readme-index.sh` builds README.html with both installers' index code and
 `build-readme-index.ps1` on a fixture drive whose names hold `' # % &`, and requires every link
 to open its file; it extracts each installer's block by its `README index` start and
