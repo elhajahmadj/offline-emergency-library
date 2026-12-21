@@ -75,7 +75,8 @@ are opt-in).
 > **Windows vs macOS/Linux:** the chat / Web-UI / translator launchers, `OPEN-MAPS` and
 > `CHECK-DRIVE` ship in **both** forms on every drive — `.bat` on Windows and `.sh` on
 > macOS/Linux (run them from a terminal). On a Mac, double-click the `.command` file instead:
-> the chat, Web-UI and translator launchers and `CHECK-DRIVE` each have one. **`VIEW-MAPS-OFFLINE` and `VIEW-MAPS-ON-PC` are the exceptions:** they are
+> the chat, Web-UI and translator launchers and `CHECK-DRIVE` each have one.
+> `OPEN-MAPS` does not: run `OPEN-MAPS.sh` from a terminal. **`VIEW-MAPS-OFFLINE` and `VIEW-MAPS-ON-PC` are the exceptions:** they are
 > written in just one form, matching the OS that built the drive - `.bat` on a Windows-built
 > drive, `.sh` on a macOS/Linux-built one. The GPU chat launcher uses Metal on a Mac and Vulkan on Linux.
 
