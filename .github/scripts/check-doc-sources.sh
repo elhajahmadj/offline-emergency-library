@@ -15,6 +15,8 @@ while IFS=$'\t' read -r pdf algorithm pdfhash url texthash mode attribution; do
       # definite 4xx (item gone or moved) fails; a network outage is a warning, not a red PR.
       if ! code="$(curl -fLsS --connect-timeout 15 --max-time 90 --retry 3 --retry-all-errors --retry-delay 5 -w '%{http_code}' "$url" -o "$path")"; then
         case "$code" in
+          # 408 and 429 pass on their own (a slow or rate-limiting server), so they are not "gone".
+          408|429) echo "::warning::source busy (HTTP $code) after retries, text not checked: $pdf" ;;
           4*) echo "FAIL: source gone (HTTP $code): $pdf"; fail=1 ;;
           *) item="${url#https://archive.org/download/}"; item="${item%%/*}"
              # An identifier that does not exist answers 503 here and {} on its metadata URL.
