@@ -343,7 +343,14 @@ $DlTty = -not [Console]::IsOutputRedirected
 # Fetch url out [-Soft]: with -Soft (an optional download) a failed download throws instead of
 # ending the run, so the caller's try/catch can skip it (#272). Ctrl+C (aria2 exit 7) still stops.
 function Fetch($url,$out,[switch]$Soft){
-  if($UseAria){
+  $aria = $UseAria
+  # OsmAnd's map address answers 429 to aria2 itself, even with one connection: use curl (#326).
+  # A part-done aria2 file from an older run has gaps that 'curl -C -' would keep: start it over.
+  if("$url" -like 'https://download.osmand.net/download.php*'){
+    $aria = $false
+    if(Test-Path -LiteralPath "$out.aria2"){ Remove-Item -LiteralPath $out, "$out.aria2" -Force -ErrorAction SilentlyContinue }
+  }
+  if($aria){
     # --summary-interval=0 always: any other value prints a 5-line block that scrolls the screen,
     # while the one-line live readout needs no flag. With no console, also turn the readout (about a
     # line a second) and the results table off; errors still print (#34).
@@ -1351,10 +1358,19 @@ echo "Warning: this AI can give wrong or dangerous advice, for example on carbon
 echo "In an emergency, call your local emergency number. For anything safety-critical, follow the bundled manuals."
 exec "$BIN" -m "$DIR/models/__MODEL__" __ARGS__
 '@
+# macOS opens a .sh in a text editor on a double-click, so each one gets a .command that runs it
+# and keeps the window open, errors included (#326).
+function WriteCommand($sh){
+  $c = Join-Path $ao ($sh -replace '\.sh$','.command')
+  $t = '#!/usr/bin/env bash','cd "$(dirname "$0")" || exit 1',"bash ./$sh",'RC=$?','read -r -p "Press Return to close this window. "','exit "$RC"'
+  [System.IO.File]::WriteAllText($c, (($t -join "`n") + "`n"), [System.Text.UTF8Encoding]::new($false))
+  if(Get-Command chmod -ErrorAction SilentlyContinue){ & chmod +x $c }
+}
 function WriteSh($name,$tool,$model,$gpu,$argv,$note){
   $t = $ShTemplate.Replace("`r`n","`n").Replace('__TOOL__',$tool).Replace('__MODEL__',$model).Replace('__GPU__',$gpu).Replace('__ARGS__',$argv).Replace('__NOTE__',$note)
   if(-not $t.EndsWith("`n")){ $t += "`n" }
   [System.IO.File]::WriteAllText((Join-Path $ao $name), $t, [System.Text.UTF8Encoding]::new($false))
+  WriteCommand $name
 }
 if(-not $Only){
 WriteSh 'chat-3B-light.sh'   'llama-cli'    'Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf' '0' '-c 4096' 'Offline AI - Qwen3 4B (light). Ctrl+C to quit.'
@@ -1448,16 +1464,7 @@ PID=
 exit "$RC"
 '@
 [System.IO.File]::WriteAllText((Join-Path $ao 'translate-browser.sh'), ($browserSh.Replace("`r`n","`n").Replace('__MODEL__',$TrModel) + "`n"), $utf8)
-$browserCommand = @'
-#!/usr/bin/env bash
-cd "$(dirname "$0")" || exit 1
-bash ./translate-browser.sh
-RC=$?
-read -r -p "Press Return to close this window. "
-exit "$RC"
-'@
-[System.IO.File]::WriteAllText((Join-Path $ao 'translate-browser.command'), ($browserCommand.Replace("`r`n","`n") + "`n"), $utf8)
-if(Get-Command chmod -ErrorAction SilentlyContinue){ & chmod +x (Join-Path $ao 'translate-browser.command') }
+WriteCommand 'translate-browser.sh'
 WriteBat (Join-Path $ao 'TRANSLATE-BROWSER.bat') @'
 @echo off
 setlocal
