@@ -4,4 +4,4 @@
   water-intake values in Table 3-1. A copy hand-corrected against the PDF pages now ships in
   `doc-qa/text/fm21-10.txt`, so the reader can quote the real values, and an offline test
   guards them. Resolves #332.
-  _[@imsurya26](https://github.com/imsurya26) - PR #0._
+  _[@imsurya26](https://github.com/imsurya26) - PR #333._
